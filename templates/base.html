@@ -1,167 +1,60 @@
-<!DOCTYPE html>
 {% load static %}
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image Converter</title>
-  <link rel="icon" href="{% static 'images/ConvertEase-bg.png' %}" type="image/x-icon">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    @media (max-width: 768px) {
-      .dropdown-menu {
-        position: relative;
-        /* Ensure dropdown is positioned correctly */
-        z-index: 10;
-        /* Bring dropdown above other elements */
-        color: white;
-        /* Ensure text color is white */
-      }
-    }
-
-    @media (min-width: 768px) {
-      .dropdown-menu {
-        position: absolute;
-        /* Ensure dropdown is positioned correctly */
-        z-index: 10;
-        /* Bring dropdown above other elements */
-        color: white;
-        /* Ensure text color is white */
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="{% block meta_description %}Convert images and PDF files online with ConvertEase. Simple tools for everyday file conversion.{% endblock %}">
+  <title>{% block title %}ConvertEase — Simple Online File Tools{% endblock %}</title>
+  <link rel="icon" href="{% static 'images/ConvertEase-bg.png' %}" type="image/png">
+  <link rel="stylesheet" href="{% static 'css/convertease.css' %}">
+  {% block extra_head %}{% endblock %}
 </head>
-
-<body class="bg-gray-100">
-  <!-- Navbar -->
-  <nav class="bg-gradient-to-r from-black to-blue-500 shadow-lg">
-    <div class="container mx-auto px-4">
-      <div class="flex items-center justify-between h-16">
-        <!-- Logo Section -->
-        <a href="/" class="flex items-center space-x-2 mb-3">
-          <span style="font-family: 'Roboto', sans-serif; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.5px;">
-            <span style="color: #ffffff;">Convert</span><span style="color: #22d3ee;">Ease</span>
-          </span>
-        </a>
-        <!-- Hamburger Menu for Mobile -->
-        <button id="menu-btn" class="text-white focus:outline-none md:hidden">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-          </svg>
-        </button>
-        <!-- Desktop Navigation Links -->
-        <div class="hidden md:flex items-center space-x-12">
-          <!-- Dropdown for Image Converters -->
-          <div class="relative group">
-            <button id="dropdown-btn" class="text-white hover:text-teal-300 transition duration-300 flex items-center">
-              Image Converters
-              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </button>
-            <!-- Dropdown Menu -->
-            <div id="dropdown-menu"
-              class="absolute left-0 w-50 mt-2 bg-[#1c3d73] text-white shadow-md rounded-lg hidden group-hover:block z-50 py-2">
-              <a href="webptopng"
-                class="block px-6 py-2 text-sm font-medium hover:bg-[#284b8a] transition duration-200">Any to PNG</a>
-              <a href="pngtowebp"
-                class="block px-6 py-2 text-sm font-medium hover:bg-[#284b8a] transition duration-200">Any to WebP</a>
-              <a href="pngtojpg"
-                class="block px-6 py-2 text-sm font-medium hover:bg-[#284b8a] transition duration-200">Any to JPG</a>
-              <a href="pdf_to_word"
-                class="block px-6 py-2 text-sm font-medium hover:bg-[#284b8a] transition duration-200">PDF to Word</a>
-              <a href="pdf_to_ppt"
-                class="block px-6 py-2 text-sm font-medium hover:bg-[#284b8a] transition duration-200">PDF to PPT</a>
-              <a href="pdf_to_excel"
-                class="block px-6 py-2 text-sm font-medium hover:bg-[#284b8a] transition duration-200">PDF to Excel</a>
-              <a href="remove_background_view"
-                class="block px-6 py-2 text-sm font-medium hover:bg-[#284b8a] transition duration-200">Remove
-                Background</a>
-              <a href="add-background"
-                class="block px-6 py-2 text-sm font-medium hover:bg-[#284b8a] transition duration-200">Add
-                Background</a>
-            </div>
-
-          </div>
-          <a href="blogs" class="text-white hover:text-teal-300 transition duration-300">Blog</a>
-          <a href="services" class="text-white hover:text-teal-300 transition duration-300">Features</a>
-          <a href="htu" class="text-white hover:text-teal-300 transition duration-300">How to Use</a>
-          <a href="contact" class="text-white hover:text-teal-300 transition duration-300">Contact</a>
-        </div>
-      </div>
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="hidden flex flex-col items-start space-y-4 py-4 md:hidden">
-        <div class="relative group w-full">
-          <button class="text-white hover:text-teal-300 transition duration-300 w-full text-left px-4">
-            Image Converters
-          </button>
-          <div class="pl-4">
-
-            <a href="webptopng"
-              class="block px-6 py-3 text-white font-medium hover:bg-[#284b8a] transition-colors duration-200">Any to
-              PNG</a>
-            <a href="pngtowebp"
-              class="block px-6 py-3 text-white font-medium hover:bg-[#284b8a] transition-colors duration-200">Any to
-              WebP</a>
-            <a href="pngtojpg"
-              class="block px-6 py-3 text-white font-medium hover:bg-[#284b8a] transition-colors duration-200">Any to
-              JPG</a>
-            <a href="pdf_to_word"
-              class="block px-6 py-3 text-white font-medium hover:bg-[#284b8a] transition-colors duration-200">PDF to
-              Word</a>
-            <a href="pdf_to_excel"
-              class="block px-6 py-3 text-white font-medium hover:bg-[#284b8a] transition-colors duration-200">pdf_to_excel</a>
-            <a href="remove_background_view"
-              class="block px-6 py-3 text-sm font-medium hover:bg-[#284b8a] transition-colors duration-200"> remove
-              background</a>
-
-            <a href="add-background"
-              class="block px-6 py-3 text-white font-medium hover:bg-[#284b8a] transition-colors duration-200">Add
-              Background to Image</a>
-
-          </div>
-        </div>
-        <a href="blogs" class="text-white hover:text-teal-300 transition duration-300 px-4">Blog</a>
-        <a href="services" class="text-white hover:text-teal-300 transition duration-300 px-4">Features</a>
-        <a href="htu" class="text-white hover:text-teal-300 transition duration-300 px-4">How to Use</a>
-        <a href="contact" class="text-white hover:text-teal-300 transition duration-300 px-4">Contact</a>
+<body>
+  <nav class="ce-nav" aria-label="Main navigation">
+    <div class="ce-container ce-nav-inner">
+      <a class="ce-brand" href="{% url 'home' %}" aria-label="ConvertEase home">Convert<span>Ease</span></a>
+      <button class="ce-menu-button" type="button" id="ce-menu-button" aria-expanded="false" aria-controls="ce-navigation">Menu</button>
+      <div class="ce-links" id="ce-navigation">
+        <a href="{% url 'home' %}">Image to PDF</a>
+        <a href="{% url 'jpgtopng' %}">Image to PNG</a>
+        <a href="{% url 'pngtojpg' %}">Image to JPG</a>
+        <a href="{% url 'pngtowebp' %}">Image to WebP</a>
+        <a href="{% url 'pdf_to_word' %}">PDF tools</a>
+        <a href="{% url 'faq' %}">FAQs</a>
       </div>
     </div>
   </nav>
-  <!-- Script for Mobile Toggle and Dropdown -->
-  <script>
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const dropdownBtn = document.getElementById('dropdown-btn');
-    const dropdownMenu = document.getElementById('dropdown-menu');
-
-    // Toggle mobile menu visibility
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    // Toggle dropdown visibility on click
-    dropdownBtn.addEventListener('click', () => {
-      dropdownMenu.classList.toggle('hidden');
-    });
-
-    // Close dropdown if clicked outside
-    window.addEventListener('click', (e) => {
-      if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
-        dropdownMenu.classList.add('hidden');
-      }
-    });
-  </script>
-  <br>
-  <main>
-    {% block content %}
-    <!-- Page-specific content goes here -->
-    {% endblock %}
+  <main class="ce-main">
+    {% block content %}{% endblock %}
   </main>
-  <!-- Footer -->
-  {% include "footer.html" %}
+  <footer class="ce-footer">
+    <div class="ce-container ce-footer-inner">
+      <div>
+        <a class="ce-brand" href="{% url 'home' %}">Convert<span>Ease</span></a>
+        <p>Useful file tools, made straightforward.</p>
+      </div>
+      <div class="ce-footer-links">
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'blogs' %}">Blog</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'faq' %}">FAQs</a>
+      </div>
+      <p>© {% now "Y" %} ConvertEase</p>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const button = document.getElementById("ce-menu-button");
+      const navigation = document.getElementById("ce-navigation");
+      if (!button || !navigation) return;
+      button.addEventListener("click", () => {
+        const isOpen = navigation.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", String(isOpen));
+      });
+    })();
+  </script>
+  {% block extra_scripts %}{% endblock %}
 </body>
-
 </html>
